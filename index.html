@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hay una puerta con tu nombre</title>
+<meta name="description" content="Ábrela cuando tengas un rato tranquilo. Mejor con sonido.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#061a20">
+<meta property="og:title" content="Hay una puerta con tu nombre">
+<meta property="og:description" content="Ábrela cuando tengas un rato tranquilo. Mejor con sonido.">
+<meta property="og:image" content="https://alhortalv.github.io/una-puerta/portada.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath fill='%23e0a94f' d='M-6.5-6.5h13v13h-13z'/%3E%3Cpath fill='%23e0a94f' d='M-6.5-6.5h13v13h-13z' transform='rotate(45)'/%3E%3C/svg%3E">
+<link rel="preload" href="f/abril-fatface-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div id="velo"></div>
+
+<button id="sonido" aria-pressed="true" aria-label="Sonido">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>
+</button>
+
+<main>
+  <p id="frase" aria-live="polite"></p>
+
+  <section id="puerta" class="escena-ui">
+    <h1 id="saludo"></h1>
+    <div class="abajo">
+      <p id="acertijo"></p>
+      <form id="forma" autocomplete="off">
+        <label for="palabra">¿Qué soy?</label>
+        <div class="fila">
+          <input id="palabra" type="text" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="pista">
+          <button id="llamar" class="boton">Llamar a la puerta</button>
+        </div>
+        <p id="pista" role="status"></p>
+      </form>
+      <button id="directo" class="enlace" hidden>Ir directa a mi tarjeta</button>
+    </div>
+  </section>
+
+  <button id="lampara"><span></span></button>
+  <button id="agua"><span>Mantén pulsado</span></button>
+
+  <section id="tarjeta" aria-labelledby="t-nombre">
+    <article class="boleto">
+      <div class="azulejos" aria-hidden="true"></div>
+      <div class="cuerpo">
+        <h2 id="t-nombre" tabindex="-1"></h2>
+        <p id="t-que"></p>
+        <p id="t-donde"></p>
+        <blockquote><p id="t-mensaje"></p><footer id="t-firma"></footer></blockquote>
+        <div class="loc"><div><span>Localizador</span><strong id="t-loc"></strong></div><button id="copiar" class="enlace">Copiar</button></div>
+        <dl>
+          <div><dt>Expedida el</dt><dd id="t-exp"></dd></div>
+          <div><dt>Válida hasta el</dt><dd id="t-val"></dd></div>
+          <div><dt>Dura</dt><dd id="t-dur"></dd></div>
+        </dl>
+        <div class="fila">
+          <a id="t-pdf" class="boton">Guardar tarjeta oficial</a>
+          <a class="boton otro reservar" target="_blank" rel="noopener noreferrer">Reservar fecha</a>
+        </div>
+        <details><summary>Antes de ir</summary><ul id="t-notas"></ul><p><span id="t-dir"></span><br><a id="t-tel"></a></p></details>
+      </div>
+    </article>
+    <div class="secreto">
+      <p id="s-intriga"></p>
+      <button id="descubrir" class="boton"></button>
+    </div>
+    <button id="baja" class="boton">Baja, queda un secreto</button>
+  </section>
+
+  <section id="espejo" aria-label="Espejo empañado">
+    <div class="cristal"></div>
+    <p id="otra" aria-hidden="true"></p>
+    <canvas id="vaho" aria-hidden="true"></canvas>
+    <p id="guia">El espejo está empañado.<br>Pasa la mano.</p>
+    <button id="limpiar" class="enlace">Quitar el vaho</button>
+  </section>
+
+  <section id="final">
+    <p id="f-union"></p>
+    <p id="f-final"></p>
+    <p id="f-firma"></p>
+    <div class="fila"><a id="f-juntas" class="boton reservar" target="_blank" rel="noopener noreferrer"></a><button id="volver" class="boton otro">Volver a mi tarjeta</button></div>
+  </section>
+</main>
+<noscript>Esta puerta necesita JavaScript para abrirse.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
