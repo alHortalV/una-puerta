@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://alhortalv.github.io/una-puerta/portada.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath fill='%23e0a94f' d='M-6.5-6.5h13v13h-13z'/%3E%3Cpath fill='%23e0a94f' d='M-6.5-6.5h13v13h-13z' transform='rotate(45)'/%3E%3C/svg%3E">
 <link rel="preload" href="f/abril-fatface-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <canvas id="escena" aria-hidden="true"></canvas>
@@ -47,9 +47,8 @@
 
   <section id="tarjeta" aria-labelledby="t-nombre">
     <article class="boleto">
-      <div class="azulejos" aria-hidden="true"></div>
+      <div class="esmalte"><h2 id="t-nombre" tabindex="-1"></h2></div>
       <div class="cuerpo">
-        <h2 id="t-nombre" tabindex="-1"></h2>
         <p id="t-que"></p>
         <p id="t-donde"></p>
         <blockquote><p id="t-mensaje"></p><footer id="t-firma"></footer></blockquote>
@@ -89,6 +88,6 @@
   </section>
 </main>
 <noscript>Esta puerta necesita JavaScript para abrirse.</noscript>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

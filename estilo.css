@@ -49,12 +49,12 @@ button, input { font: inherit; color: inherit; } button, summary { cursor: point
 #tarjeta.ver, #final.ver, #espejo.ver { opacity: 1; visibility: visible; transition-duration: 1s; }
 #tarjeta { overflow-y: auto; overscroll-behavior: contain; padding: max(4.25rem, env(safe-area-inset-top)) 1rem max(3rem, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 2.5rem; scrollbar-color: var(--color) transparent; background: color-mix(in srgb, var(--noche) 42%, transparent); }
 #tarjeta > * { flex: none; } #tarjeta > :first-child { margin-top: auto; } #tarjeta > :last-child { margin-bottom: auto; }
-.boleto { width: min(100%, 60rem); display: grid; grid-template-columns: 15rem minmax(0, 1fr); background: var(--claro); color: var(--noche); border-radius: 6px; overflow: hidden; box-shadow: 0 40px 90px -30px #000; clip-path: inset(0 0 100% 0 round 6px); transition: clip-path 1.2s var(--sale) .15s; }
+.boleto { width: min(100%, 60rem); display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); background: var(--claro); color: var(--noche); border-radius: 6px; overflow: hidden; box-shadow: 0 40px 90px -30px #000; clip-path: inset(0 0 100% 0 round 6px); transition: clip-path 1.2s var(--sale) .15s; }
 #tarjeta.ver .boleto { clip-path: inset(0 0 0 0 round 6px); }
 .boleto ::selection { background: var(--color); color: var(--claro); } .boleto :focus-visible { outline-color: var(--color); }
-.azulejos { background: var(--color) var(--azulejo) center / 15rem; }
+.esmalte { position: relative; display: flex; align-items: flex-end; padding: 2.25rem 2rem; color: #f3d58c; background: var(--noche) var(--alto) 50% 0 / cover; } .esmalte::after { content: ""; position: absolute; inset: .85rem; border: 1.5px solid #d9a648; border-radius: 4px; pointer-events: none; }
 .cuerpo { padding: clamp(1.25rem, 4vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.35rem; min-width: 0; }
-#t-nombre { font-size: clamp(2.75rem, 8vw, 5.25rem); line-height: .95; } #t-que { font-size: 1.3rem; line-height: 1.3; font-weight: 600; text-wrap: balance; } #t-donde { margin-top: -1.1rem; }
+#t-nombre { font-size: clamp(4.5rem, 20vw, 6.5rem); line-height: .9; } #t-que { font: 400 clamp(1.6rem, 3.2vw, 2.1rem)/1.15 "Abril Fatface", serif; text-wrap: balance; } #t-donde { margin-top: -.85rem; }
 blockquote { max-width: 48ch; text-wrap: pretty; white-space: pre-line; } #f-final { text-wrap: balance; } blockquote footer { margin-top: .9rem; font-weight: 600; }
 .loc { display: flex; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding: .85rem 1rem; border-radius: 4px; background: color-mix(in srgb, var(--color) 14%, var(--claro)); } .loc span { display: block; font-size: .875rem; } .loc strong { font-size: clamp(.875rem, 4.2vw, 1.35rem); font-variant-numeric: tabular-nums; user-select: all; }
 dl { display: flex; flex-wrap: wrap; gap: .75rem 2rem; } dt { font-size: .875rem; } dd { font-weight: 600; }
@@ -62,7 +62,7 @@ dl { display: flex; flex-wrap: wrap; gap: .75rem 2rem; } dt { font-size: .875rem
 summary { min-height: 2.75rem; display: flex; align-items: center; gap: .5rem; font-weight: 600; list-style: none; } summary::-webkit-details-marker { display: none; } summary::after { content: ""; width: .5rem; height: .5rem; border: solid; border-width: 0 1.75px 1.75px 0; rotate: 45deg; translate: 0 -2px; transition: rotate .3s; } details[open] summary::after { rotate: 225deg; translate: 0 2px; }
 details ul { padding-left: 1.1rem; display: grid; gap: .4rem; margin: .25rem 0 1rem; } details a { color: inherit; display: inline-block; padding: .6rem 0; }
 .secreto { display: grid; justify-items: center; gap: 1.1rem; text-align: center; } #s-intriga { font-size: clamp(1.7rem, 4vw, 2.75rem); line-height: 1.1; text-shadow: 0 2px 24px var(--noche); }
-@media (max-width: 46rem) { .boleto { grid-template-columns: minmax(0, 1fr); } .loc { padding-right: .5rem; } .azulejos { height: 7rem; background-size: 7rem; } #forma .fila { flex-wrap: wrap; } #palabra { flex-basis: 100%; } #forma .boton { width: 100%; } .abajo { gap: .8rem; padding-top: 4rem; } #pista { min-height: 2.6em; } }
+@media (max-width: 46rem) { .boleto { grid-template-columns: minmax(0, 1fr); } .loc { padding-right: .5rem; } .esmalte { aspect-ratio: 1.6; padding: 0 7.5% 8%; background-image: var(--ancho); } .esmalte::after { display: none; } #t-nombre { font-size: min(16.5vw, 7.5rem); } #forma .fila { flex-wrap: wrap; } #palabra { flex-basis: 100%; } #forma .boton { width: 100%; } .abajo { gap: .8rem; padding-top: 4rem; } #pista { min-height: 2.6em; } }
 @media (max-width: 22rem) { .loc { flex-wrap: wrap; } #copiar { padding-left: 0; } }
 #tarjeta > #baja { position: sticky; bottom: 0; margin: -4rem 0 0; box-shadow: 0 10px 30px -6px #000; transition: opacity .4s, visibility .4s; } #baja.fuera { opacity: 0; visibility: hidden; }
 #tarjeta > .secreto { margin-bottom: auto; }
